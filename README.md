@@ -6,7 +6,7 @@
 
 | Role | Stage | Focus |
 | --- | --- | --- |
-| Product-development partner and hands-on full-stack builder | Partner-agency pilot; pre-commercial launch | Vertical SaaS, connected operations and AI-assisted service |
+| Product-development partner and hands-on full-stack builder | Pilot at Imobgreen (partner's agency); pre-commercial launch | Vertical SaaS, connected operations and AI-assisted service |
 
 ## Context
 
@@ -75,7 +75,7 @@ The application includes organizational and module permissions so a connected pr
 
 ## Current delivery
 
-Flowork is used and tested by a partner's agency. It has not yet launched commercial sales. Pilot feedback informs ongoing development; the broader release remains in progress.
+Flowork is being tested with Imobgreen, an established real-estate agency owned by one of the partners. It has not yet launched commercial sales. Pilot feedback informs ongoing development; the broader release remains in progress.
 
 ## Technical implementation
 
@@ -102,5 +102,11 @@ My work spans the interface, server-side modules and relational-data operations.
 ## Public access
 
 [Flowork](https://flowork.app.br) is the application entry point; the operational workspace requires authorized access.
+
+<p align="center">
+  <img src="assets/entry-point.jpg" alt="Flowork public sign-in page" width="520">
+</p>
+
+<sub>Public sign-in page, captured on 23 November 2026. The operational workspace requires an account and is not shown.</sub>
 
 This repository contains the public case study. Source code, agency records, proprietary workflows, prompts and commercial strategy remain private.
