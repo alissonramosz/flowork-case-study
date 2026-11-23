@@ -2,7 +2,7 @@
 
 **A real-estate operations platform connecting customer relationships, properties and the work of an agency.**
 
-[Open the application](https://flowork.app.br) · [All projects](https://github.com/alisson539/ai-product-portfolio)
+[Open the application](https://flowork.app.br) · [All projects](https://github.com/alissonramosz/ai-product-portfolio)
 
 | Role | Stage | Focus |
 | --- | --- | --- |
@@ -55,11 +55,49 @@ The service workflow includes configurable AI assistance alongside human handlin
 
 The application includes organizational and module permissions so a connected product does not imply identical access for every person. The public case describes that boundary without disclosing its internal configuration.
 
+## Real development problems and decisions
+
+### Conversation attachments depended on the server that received them
+
+**Problem:** attachments saved only on an application server's local disk were tied to that instance. A replacement server or another instance handling the next request could not rely on having the same file.
+
+**Decision and implementation:** move the normal upload path to shared private object storage, while retaining a compatibility read path for earlier attachments. Keep the storage change behind the existing application behavior rather than requiring users to recreate their conversations.
+
+**Resulting behavior:** uploads stored in shared storage can be retrieved independently of the instance that accepted them. The change separates media persistence from the lifetime of one application process; it is not a claim that every legacy local file was automatically migrated.
+
+### Live updates stopped at the boundary of one application process
+
+**Problem:** conversation events delivered only inside one process did not reach users connected through another instance. Sharing the same business data was not enough to share the real-time notification.
+
+**Decision and implementation:** add cross-instance event propagation behind the existing browser event interface. Identify the event origin so an instance does not echo its own update back to the same clients.
+
+**Resulting behavior:** conversation updates can reach clients connected through another running instance, without changing the browser's event contract. This is an implementation improvement, not a measured claim of fault-free or exactly-once delivery.
+
 ## Current delivery
 
 Flowork is used and tested by a partner's agency. It has not yet launched commercial sales. Pilot feedback informs ongoing development; the broader release remains in progress.
 
-**Technology:** TypeScript, React, Vite, Node.js, Express, PostgreSQL and LLM integrations.
+## Technical implementation
+
+| Layer | Technology | Responsibility |
+| --- | --- | --- |
+| Operational interface | TypeScript, React, Vite | Connected workspaces for agency staff and managers |
+| Application services | Node.js, Express | APIs, workflow modules and integration boundaries |
+| Relational data | PostgreSQL, SQL | Persistent business records and relationships across the operation |
+| Service integrations | External APIs and LLM integration | Communication and AI assistance within the application workflow |
+
+```mermaid
+flowchart LR
+    A[Team workspace] --> B[Application services]
+    B --> C[Relational data]
+    B --> D[External integrations]
+```
+
+*A conceptual component view; it omits internal rules, schemas, prompts and deployment details.*
+
+My work spans the interface, server-side modules and relational-data operations. The engineering concerns include module boundaries, permissions and maintaining a connected workflow when an external integration is involved.
+
+[Development workflow](https://github.com/alissonramosz/ai-product-portfolio#development-workflow)
 
 ## Public access
 
